@@ -32,3 +32,18 @@ scopes = ""
 
 [auth]
 redirect_urls = [ "https://apurata.com/api/shopify/oauth/widgets/secret-token" ]
+
+# Storefront hosts the theme blocks load from. Blocks fetch HTML from apurata.com/pos/*
+# and inject it; that HTML pulls the logo from static.apurata.com and Google Fonts.
+# Keep in sync with webserver templates funnel/pos/{acuotaz-head-band,add-on-designed_v2,payment-mocker-v3}.html
+[network_access]
+allowed_sources = [
+  "https://apurata.com",
+  "https://static.apurata.com",
+  "https://fonts.googleapis.com",
+  "https://fonts.gstatic.com",
+]
+# CTA (window.open to apurata.com/app/partners) and terms link: skip Shopify's exit prompt
+allowed_navigation_hosts = [
+  "apurata.com",
+]
